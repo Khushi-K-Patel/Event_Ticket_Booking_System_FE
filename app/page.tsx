@@ -2,20 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-
-interface Event {
-  id: string;
-  name: string;
-  date: string;
-}
+import { api } from "@/lib/api";
+import { EventListItem } from "@/types/types";
 
 export default function Home() {
-  const [events, setEvents] = useState<Event[]>([]);
+  const [events, setEvents] = useState<EventListItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:3001/events")
-      .then((res) => res.json())
+    api.getEvents()
       .then((data) => {
         setEvents(data);
         setLoading(false);
@@ -29,7 +24,15 @@ export default function Home() {
   return (
     <main className="min-h-screen p-8 bg-gray-50">
       <div className="max-w-4xl mx-auto">
-        <h1 className="text-4xl font-bold mb-8 text-indigo-900">Event Ticket Booking System</h1>
+        <div className="flex justify-between items-center mb-8">
+          <h1 className="text-4xl font-bold text-indigo-900">Event Ticket Booking System</h1>
+          <Link
+            href="/events/create"
+            className="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors"
+          >
+            Create Event
+          </Link>
+        </div>
 
         {loading ? (
           <p className="text-gray-600">Loading events...</p>
