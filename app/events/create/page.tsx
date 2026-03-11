@@ -122,7 +122,7 @@ export default function CreateEvent() {
                                     <button
                                         type="button"
                                         onClick={() => removeSection(sIndex)}
-                                        className="absolute top-4 right-4 text-red-500 hover:text-red-700 text-xs font-bold"
+                                        className="absolute top-1 right-1 text-red-500 hover:text-red-700 text-xs font-bold"
                                         title="Remove Section"
                                     >
                                         ✕ Remove Section
